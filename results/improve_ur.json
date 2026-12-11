@@ -1,0 +1,68 @@
+{
+  "selected": "('ens', 1.0, 10.0, 0.75)",
+  "inner_cv_macro_f1": {
+    "('e5', 10.0)": 0.6236,
+    "('ens', 1.0, 10.0, 0.75)": 0.8144,
+    "('svm', 1.0)": 0.809
+  },
+  "test": {
+    "('e5', 10.0)": {
+      "n": 260,
+      "accuracy": 0.6577,
+      "precision_fake": 0.6292,
+      "recall_fake": 0.5,
+      "f1_fake": 0.5572,
+      "macro_f1": 0.6391,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          115,
+          33
+        ],
+        [
+          56,
+          56
+        ]
+      ],
+      "roc_auc": 0.7028
+    },
+    "('ens', 1.0, 10.0, 0.75)": {
+      "n": 260,
+      "accuracy": 0.8346,
+      "precision_fake": 0.8632,
+      "recall_fake": 0.7321,
+      "f1_fake": 0.7923,
+      "macro_f1": 0.8274,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          135,
+          13
+        ],
+        [
+          30,
+          82
+        ]
+      ],
+      "roc_auc": 0.8979
+    },
+    "('svm', 1.0)": {
+      "n": 260,
+      "accuracy": 0.8231,
+      "precision_fake": 0.8438,
+      "recall_fake": 0.7232,
+      "f1_fake": 0.7788,
+      "macro_f1": 0.8157,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          133,
+          15
+        ],
+        [
+          31,
+          81
+        ]
+      ],
+      "roc_auc": 0.8938
+    }
+  },
+  "n_groups": 372
+}

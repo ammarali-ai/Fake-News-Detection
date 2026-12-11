@@ -1,0 +1,574 @@
+{
+  "baselines": {
+    "en": {
+      "majority class": {
+        "n": 6193,
+        "accuracy": 0.555,
+        "precision_fake": 0.0,
+        "recall_fake": 0.0,
+        "f1_fake": 0.0,
+        "macro_f1": 0.3569,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            3437,
+            0
+          ],
+          [
+            2756,
+            0
+          ]
+        ],
+        "roc_auc": 0.5
+      },
+      "length only (logistic regression)": {
+        "n": 6193,
+        "accuracy": 0.6425,
+        "precision_fake": 0.6422,
+        "recall_fake": 0.4441,
+        "f1_fake": 0.5251,
+        "macro_f1": 0.6192,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            2755,
+            682
+          ],
+          [
+            1532,
+            1224
+          ]
+        ],
+        "roc_auc": 0.6497
+      },
+      "TF-IDF + Naive Bayes": {
+        "n": 6193,
+        "accuracy": 0.8776,
+        "precision_fake": 0.8435,
+        "recall_fake": 0.8901,
+        "f1_fake": 0.8662,
+        "macro_f1": 0.8767,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            2982,
+            455
+          ],
+          [
+            303,
+            2453
+          ]
+        ],
+        "roc_auc": 0.9446
+      },
+      "TF-IDF + logistic regression": {
+        "n": 6193,
+        "accuracy": 0.9616,
+        "precision_fake": 0.9555,
+        "recall_fake": 0.9583,
+        "f1_fake": 0.9569,
+        "macro_f1": 0.9611,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            3314,
+            123
+          ],
+          [
+            115,
+            2641
+          ]
+        ],
+        "roc_auc": 0.9937
+      }
+    },
+    "ur": {
+      "majority class": {
+        "n": 260,
+        "accuracy": 0.5692,
+        "precision_fake": 0.0,
+        "recall_fake": 0.0,
+        "f1_fake": 0.0,
+        "macro_f1": 0.3627,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            148,
+            0
+          ],
+          [
+            112,
+            0
+          ]
+        ],
+        "roc_auc": 0.5
+      },
+      "length only (logistic regression)": {
+        "n": 260,
+        "accuracy": 0.5808,
+        "precision_fake": 0.5366,
+        "recall_fake": 0.1964,
+        "f1_fake": 0.2876,
+        "macro_f1": 0.4953,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            129,
+            19
+          ],
+          [
+            90,
+            22
+          ]
+        ],
+        "roc_auc": 0.6217
+      },
+      "TF-IDF + Naive Bayes": {
+        "n": 260,
+        "accuracy": 0.7192,
+        "precision_fake": 0.9333,
+        "recall_fake": 0.375,
+        "f1_fake": 0.535,
+        "macro_f1": 0.667,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            145,
+            3
+          ],
+          [
+            70,
+            42
+          ]
+        ],
+        "roc_auc": 0.8178
+      },
+      "TF-IDF + logistic regression": {
+        "n": 260,
+        "accuracy": 0.7962,
+        "precision_fake": 0.8831,
+        "recall_fake": 0.6071,
+        "f1_fake": 0.7196,
+        "macro_f1": 0.7797,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            139,
+            9
+          ],
+          [
+            44,
+            68
+          ]
+        ],
+        "roc_auc": 0.8368
+      }
+    },
+    "es": {
+      "majority class": {
+        "accuracy": {
+          "mean": 0.4983,
+          "std": 0.0021
+        },
+        "precision_fake": {
+          "mean": 0.0991,
+          "std": 0.1983
+        },
+        "recall_fake": {
+          "mean": 0.2,
+          "std": 0.4
+        },
+        "f1_fake": {
+          "mean": 0.1326,
+          "std": 0.2651
+        },
+        "macro_f1": {
+          "mean": 0.3325,
+          "std": 0.0009
+        },
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "length only (logistic regression)": {
+        "accuracy": {
+          "mean": 0.6591,
+          "std": 0.0322
+        },
+        "precision_fake": {
+          "mean": 0.663,
+          "std": 0.0457
+        },
+        "recall_fake": {
+          "mean": 0.6575,
+          "std": 0.0488
+        },
+        "f1_fake": {
+          "mean": 0.6583,
+          "std": 0.0306
+        },
+        "macro_f1": {
+          "mean": 0.6582,
+          "std": 0.0324
+        },
+        "roc_auc": {
+          "mean": 0.7244,
+          "std": 0.0373
+        }
+      },
+      "TF-IDF + Naive Bayes": {
+        "accuracy": {
+          "mean": 0.6416,
+          "std": 0.04
+        },
+        "precision_fake": {
+          "mean": 0.7257,
+          "std": 0.0579
+        },
+        "recall_fake": {
+          "mean": 0.458,
+          "std": 0.0619
+        },
+        "f1_fake": {
+          "mean": 0.5594,
+          "std": 0.0571
+        },
+        "macro_f1": {
+          "mean": 0.6282,
+          "std": 0.0428
+        },
+        "roc_auc": {
+          "mean": 0.7261,
+          "std": 0.0513
+        }
+      },
+      "TF-IDF + logistic regression": {
+        "accuracy": {
+          "mean": 0.729,
+          "std": 0.0398
+        },
+        "precision_fake": {
+          "mean": 0.7622,
+          "std": 0.049
+        },
+        "recall_fake": {
+          "mean": 0.668,
+          "std": 0.0383
+        },
+        "f1_fake": {
+          "mean": 0.7116,
+          "std": 0.0402
+        },
+        "macro_f1": {
+          "mean": 0.7279,
+          "std": 0.0398
+        },
+        "roc_auc": {
+          "mean": 0.8008,
+          "std": 0.0479
+        }
+      }
+    }
+  },
+  "english": {
+    "exact_duplicates_test_in_train": 0,
+    "exact_duplicates_raw_before_cleaning": null,
+    "near_duplicates_test_vs_train_cos>=0.9": 148,
+    "near_duplicate_share": 0.0239,
+    "median_nearest_train_similarity": 0.3289,
+    "svm_full_test": {
+      "n": 6193,
+      "accuracy": 0.965,
+      "precision_fake": 0.9575,
+      "recall_fake": 0.9641,
+      "f1_fake": 0.9608,
+      "macro_f1": 0.9646,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          3319,
+          118
+        ],
+        [
+          99,
+          2657
+        ]
+      ],
+      "roc_auc": 0.9943
+    },
+    "svm_test_without_near_duplicates": {
+      "n": 6045,
+      "accuracy": 0.9643,
+      "precision_fake": 0.9553,
+      "recall_fake": 0.9626,
+      "f1_fake": 0.9589,
+      "macro_f1": 0.9637,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          3307,
+          118
+        ],
+        [
+          98,
+          2522
+        ]
+      ],
+      "roc_auc": 0.9941
+    },
+    "svm_5_split_seeds": {
+      "folds": [
+        {
+          "n": 6193,
+          "accuracy": 0.9656,
+          "precision_fake": 0.9599,
+          "recall_fake": 0.963,
+          "f1_fake": 0.9614,
+          "macro_f1": 0.9652,
+          "confusion_matrix[[TN,FP],[FN,TP]]": [
+            [
+              3326,
+              111
+            ],
+            [
+              102,
+              2654
+            ]
+          ],
+          "roc_auc": 0.9943
+        },
+        {
+          "n": 6193,
+          "accuracy": 0.9658,
+          "precision_fake": 0.9602,
+          "recall_fake": 0.963,
+          "f1_fake": 0.9616,
+          "macro_f1": 0.9654,
+          "confusion_matrix[[TN,FP],[FN,TP]]": [
+            [
+              3327,
+              110
+            ],
+            [
+              102,
+              2654
+            ]
+          ],
+          "roc_auc": 0.9947
+        },
+        {
+          "n": 6193,
+          "accuracy": 0.9642,
+          "precision_fake": 0.9564,
+          "recall_fake": 0.9634,
+          "f1_fake": 0.9599,
+          "macro_f1": 0.9637,
+          "confusion_matrix[[TN,FP],[FN,TP]]": [
+            [
+              3316,
+              121
+            ],
+            [
+              101,
+              2655
+            ]
+          ],
+          "roc_auc": 0.9939
+        },
+        {
+          "n": 6193,
+          "accuracy": 0.9658,
+          "precision_fake": 0.9595,
+          "recall_fake": 0.9637,
+          "f1_fake": 0.9616,
+          "macro_f1": 0.9654,
+          "confusion_matrix[[TN,FP],[FN,TP]]": [
+            [
+              3325,
+              112
+            ],
+            [
+              100,
+              2656
+            ]
+          ],
+          "roc_auc": 0.9945
+        },
+        {
+          "n": 6193,
+          "accuracy": 0.9632,
+          "precision_fake": 0.9593,
+          "recall_fake": 0.9579,
+          "f1_fake": 0.9586,
+          "macro_f1": 0.9627,
+          "confusion_matrix[[TN,FP],[FN,TP]]": [
+            [
+              3325,
+              112
+            ],
+            [
+              116,
+              2640
+            ]
+          ],
+          "roc_auc": 0.9935
+        }
+      ],
+      "summary": {
+        "accuracy": {
+          "mean": 0.9649,
+          "std": 0.001
+        },
+        "precision_fake": {
+          "mean": 0.9591,
+          "std": 0.0014
+        },
+        "recall_fake": {
+          "mean": 0.9622,
+          "std": 0.0022
+        },
+        "f1_fake": {
+          "mean": 0.9606,
+          "std": 0.0012
+        },
+        "macro_f1": {
+          "mean": 0.9645,
+          "std": 0.0011
+        },
+        "roc_auc": {
+          "mean": 0.9942,
+          "std": 0.0004
+        }
+      }
+    },
+    "svm_learning_curve": [
+      {
+        "n_train": 1000,
+        "n": 6193,
+        "accuracy": 0.8881,
+        "precision_fake": 0.8755,
+        "recall_fake": 0.8726,
+        "f1_fake": 0.8741,
+        "macro_f1": 0.8867,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            3095,
+            342
+          ],
+          [
+            351,
+            2405
+          ]
+        ]
+      },
+      {
+        "n_train": 3000,
+        "n": 6193,
+        "accuracy": 0.9176,
+        "precision_fake": 0.906,
+        "recall_fake": 0.9093,
+        "f1_fake": 0.9076,
+        "macro_f1": 0.9167,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            3177,
+            260
+          ],
+          [
+            250,
+            2506
+          ]
+        ]
+      },
+      {
+        "n_train": 12000,
+        "n": 6193,
+        "accuracy": 0.9462,
+        "precision_fake": 0.9363,
+        "recall_fake": 0.9434,
+        "f1_fake": 0.9398,
+        "macro_f1": 0.9456,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            3260,
+            177
+          ],
+          [
+            156,
+            2600
+          ]
+        ]
+      },
+      {
+        "n_train": 49539,
+        "n": 6193,
+        "accuracy": 0.965,
+        "precision_fake": 0.9575,
+        "recall_fake": 0.9641,
+        "f1_fake": 0.9608,
+        "macro_f1": 0.9646,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            3319,
+            118
+          ],
+          [
+            99,
+            2657
+          ]
+        ]
+      }
+    ]
+  },
+  "groups": {
+    "ur_test_accuracy_by_domain": {
+      "business": {
+        "n": 44,
+        "accuracy": 0.7727
+      },
+      "health": {
+        "n": 60,
+        "accuracy": 0.75
+      },
+      "showbiz": {
+        "n": 60,
+        "accuracy": 0.9
+      },
+      "sports": {
+        "n": 37,
+        "accuracy": 0.9459
+      },
+      "technology": {
+        "n": 59,
+        "accuracy": 0.8136
+      }
+    },
+    "es_oof_accuracy_by_topic": {
+      "Ciencia": {
+        "n": 13,
+        "accuracy": 0.6154
+      },
+      "Covid-19": {
+        "n": 237,
+        "accuracy": 0.7511
+      },
+      "Internacional": {
+        "n": 14,
+        "accuracy": 0.8571
+      },
+      "Política": {
+        "n": 107,
+        "accuracy": 0.7944
+      },
+      "Sociedad": {
+        "n": 195,
+        "accuracy": 0.7128
+      }
+    },
+    "median_words_by_label": {
+      "en": {
+        "0": 438.0,
+        "1": 396.0
+      },
+      "ur": {
+        "0": 262.0,
+        "1": 244.0
+      },
+      "es": {
+        "0": 557.5,
+        "1": 311.0
+      }
+    }
+  }
+}

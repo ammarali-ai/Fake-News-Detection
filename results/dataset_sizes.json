@@ -1,0 +1,23 @@
+{
+ "en_total": "61,924",
+ "en_fake": "27,562",
+ "en_real": "34,362",
+ "en_train": "49,539",
+ "en_val": "6,192",
+ "en_test": "6,193",
+ "ur_train": 634,
+ "ur_test": 260,
+ "ur_train_fake": 287,
+ "ur_test_fake": 112,
+ "es_total": 572,
+ "es_topic_covid": 237,
+ "es_topics": {
+  "Covid-19": 237,
+  "Sociedad": 195,
+  "Política": 107,
+  "Internacional": 14,
+  "Ciencia": 13,
+  "Ambiental": 4,
+  "Deporte": 2
+ }
+}

@@ -1,290 +1,184 @@
----
-title: Multilingual Fake News Detector
-emoji: 🔍
-colorFrom: blue
-colorTo: red
-sdk: gradio
-sdk_version: 4.7.1
-app_file: app.py
-pinned: false
----
+# Multilingual Fake News Detection (English, Urdu, Spanish)
 
-# Multilingual Fake News Detector
+**Author:** Muhammad Ammar Ali · **Date:** December 2026 · **Status:** portfolio research project (AI-assisted, see below)
 
-A fake news classifier that labels text as **Real** or **Fake** across six languages: **English**, **Urdu**, **Spanish**, **German**, **Chinese**, and **Korean**. Built on a fine-tuned `bert-base-multilingual-cased` model. You train the model yourself from public datasets plus bundled seed data (see [Training](#training)) — there is no pre-trained checkpoint committed to this repo.
+This project detects likely fake news articles in **English, Urdu and Spanish** from their text. It
+compares simple baselines, **TF-IDF + linear SVM**, fine-tuned **BERT** models (English BERT,
+multilingual BERT; a Spanish BETO option is included but was not run) and ensembles with **multilingual E5 sentence embeddings**, on three
+public datasets. It also checks what the models really learn (publisher cues, duplicates, rewritten
+article pairs, article length) and includes a small web demo. Every number below is read from the
+files in `results/`, produced by running the code in this repository.
 
-## Supported languages
+![Accuracy by language](results/figures/accuracy_by_language.png)
 
-| Language | Code | Script  |
-|----------|------|---------|
-| English  | en   | Latin   |
-| Urdu     | ur   | Arabic  |
-| Spanish  | es   | Latin   |
-| German   | de   | Latin   |
-| Chinese  | zh   | Han     |
-| Korean   | ko   | Hangul  |
+## Results
+
+| Language | Data | Model | Accuracy | Macro F1 |
+|---|---|---|---|---|
+| English | WELFake, test split n = 6,193 | SVM, source markers removed **(final)** | 0.965 | 0.965 |
+| English | same | SVM, raw text (markers kept) | 0.971 | 0.971 |
+| English | same | BERT (bert-base-uncased), 12k-article subset, 1 epoch | 0.980 | 0.980 |
+| Urdu | Bend the Truth, test split n = 260 | SVM (word + char n-grams) | 0.831 | 0.822 |
+| Urdu | same | Multilingual BERT | 0.808 | 0.798 |
+| Urdu | same | Ensemble SVM + E5, chosen by grouped CV **(final)**; one article more than the SVM | 0.835 | 0.827 |
+| Spanish | FakeDeS, 5-fold CV, n = 572 | SVM | 0.724 ± 0.050 | 0.723 ± 0.050 |
+| Spanish | same | Multilingual BERT | 0.717 ± 0.037 | 0.714 ± 0.037 |
+| Spanish | same | Ensemble SVM + E5, chosen by nested CV (ensemble in every fold) **(final)** | 0.773 ± 0.048 | 0.772 ± 0.048 |
+
+Rounded to 3 decimals. Spanish values are mean ± standard deviation over the same 5 folds.
+Model choices were made with training/validation data only. One exception: for Urdu, grouped
+cross-validation was adopted after a first Urdu test score had been seen (explained in the reports), so
+the Urdu test set is not a fully untouched hold-out. 95% Wilson intervals of the test accuracies:
+English 96.0–96.9%, Urdu 78.5–87.5% (`results/intervals.json`). Spanish ± values are
+standard deviations over folds, not intervals. BERT models were not candidates in the Spanish nested selection.
+Full metrics (precision, recall, F1 for the fake class, ROC-AUC) are in `results/*.json` and in the reports.
+
+**How to read these numbers**
+
+- **English is high mainly because of outlet style.** WELFake labels whole websites as reliable or
+  not. Removing obvious source markers (Reuters datelines, "- The New York Times", image credits,
+  links) lowers accuracy only from 97.1% to 96.5%, and the strongest remaining
+  features are still house-style words ("said", "on Tuesday" vs "via", "read more", "video").
+  148 test articles (2.4%) have a near-duplicate in training; removing them gives 96.4%.
+- **WELFake label coding:** the Zenodo page says 0 = fake, 1 = real, but the file is the other way
+  round (21,266 label-0 rows carry a Reuters dateline vs 16 label-1 rows). This project uses 1 = fake.
+- **Urdu:** many fake articles in Bend the Truth are rewrites of real ones, so random cross-validation
+  is misleading. Model selection uses grouped cross-validation instead.
+- The models judge **writing style, not facts**.
+
+**Comparison with the earlier CV claim.** The author's CV describes a 2024 version of this project
+as reaching "90% accuracy". That figure could not be checked (the original code and results are not
+available) and is not reproduced here: the rebuilt results are 96.5% (English),
+83.5% (Urdu) and 77.3% (Spanish, 5-fold mean). These December 2026 results must not be
+presented as the 2024 results.
+
+## The demo
+
+The demo uses the small calibrated **SVM** models in `models/` (3 to 12 MB, instant on any laptop),
+not the BERT or ensemble models, so its probabilities come from the SVM rows above. It detects the
+language automatically, shows a fake probability and lists the words that pushed the decision.
+
+### Windows, step by step
+
+1. Install Python: get the free **"Python Install Manager"** from the Microsoft Store (search
+   "Python Install Manager") or from https://www.python.org/downloads/ . If it asks whether to add
+   Python to PATH, answer **yes**. If you already have Python 3.11 or newer, skip this.
+2. Make a folder `C:\AdlNexa`, right-click the zip, choose **Extract All** and extract it there, so the
+   project is in `C:\AdlNexa\fake-news-detection`. (Avoid Documents or Desktop if they sync to OneDrive.)
+3. Double-click `run_demo.bat`. If Windows shows "Windows protected your PC", click **More info**,
+   then **Run anyway** (this appears for any downloaded script). The first run installs the packages
+   (a few minutes).
+4. Your browser opens at http://127.0.0.1:7860 when the demo is ready. Paste a news article and press **Check**.
+
+### Any operating system
+
+```bash
+pip install -r requirements.txt
+python app.py            # then open http://127.0.0.1:7860
+```
+
+## Reproduce every result
+
+```bash
+# Windows: double-click run_all.bat   (add --no-bert to skip the slow BERT runs)
+./run_all.sh               # or: ./run_all.sh --no-bert
+```
+
+This downloads the data (checking SHA-256 hashes), runs the automatic tests, runs every experiment,
+draws the figures, records package versions in `results/environment.json` and saves
+`results/run_all.log`. The SVM and ensemble parts take about 20 to 30 minutes on a laptop; BERT takes
+several hours on a CPU (minutes on a GPU, for example free Google Colab).
+
+Individual steps:
+
+```bash
+pip install -r requirements-bert.txt
+python scripts/download_data.py
+python -m pytest -q
+python src/train_svm.py
+python src/improve.py
+python src/analysis.py
+python src/thesis_extra.py     # calibration, thresholds, length statistics, error examples
+python src/demo_examples.py    # demo output for its built-in examples
+python src/intervals.py        # 95% Wilson intervals (run after the BERT steps)
+python src/train_bert.py --lang ur      # also: es, es_beto, en (add --full on a GPU)
+python src/make_figures.py
+```
 
 ## Project structure
 
 ```
-.
-├── app.py                       # Gradio UI (HuggingFace Spaces entry point)
-├── api.py                       # FastAPI REST backend
-├── model_loader.py              # Shared model + tokenizer loader (load-once)
-├── data_prep.py                 # Build the corpus (data/train.csv, data/test.csv)
-├── train.py                     # Fine-tune mBERT and export ./saved_model/
-├── evaluate.py                  # Offline evaluation CLI
-├── notebooks/train_colab.ipynb  # Colab (free GPU) training runner
-├── requirements.txt             # Pinned Python dependencies (Python 3.11)
-├── Dockerfile                   # Container image for app + API
-├── docker-compose.yml           # Two-service stack (Gradio + FastAPI)
-├── .dockerignore
-├── .gitignore
-├── .env.example                 # Optional HF Hub model fallback config
-├── deploy.ps1 / deploy.sh       # Push current branch to a HuggingFace Space
-├── tests/test_model_loader.py   # Error-path unit tests (skip if TF missing)
-├── data/seed/{de,zh,ko}_seed.csv# Hand-authored seed data (German/Chinese/Korean)
-├── data/sample_test.csv         # 6-row demo dataset for evaluate.py
-├── .github/workflows/ci.yml     # GitHub Actions: syntax + lightweight tests
-├── LICENSE                      # MIT
-├── saved_model/                 # TensorFlow SavedModel (created by train.py)
-└── README.md
+app.py                    Gradio web demo (SVM models)
+run_demo.bat              one-click demo for Windows
+run_all.bat, run_all.sh   one-command reproduction of all results
+src/data.py               loading, label check, cleaning (source-marker removal), splits
+src/train_svm.py          TF-IDF + linear SVM experiments, demo models
+src/train_bert.py         BERT / multilingual BERT / BETO fine-tuning
+src/improve.py            E5 embeddings, grouped / nested model selection, ensembles
+src/analysis.py           baselines, duplicate checks, split seeds, learning curve, per-topic results
+src/thesis_extra.py       calibration, threshold table, length statistics, error examples
+src/demo_examples.py      demo output for the built-in examples, strongest Spanish terms
+src/intervals.py          95% Wilson intervals for single test-split accuracies
+src/record_environment.py package versions -> results/environment.json
+src/metrics.py            metrics and results files
+src/make_figures.py       charts and confusion matrices
+scripts/download_data.py  data download with SHA-256 checks
+scripts/run_steps.bat     the steps run by run_all.bat
+tests/test_project.py     automatic tests (pytest)
+results/                  JSON results, predictions, logs, figures
+models/                   calibrated SVM models used by the demo
+docs/                     project report (PDF)
 ```
 
-## Model source
+## Data and licences
 
-There is **no pre-trained checkpoint in this repo** — you create `./saved_model/` by running [Training](#training) (locally or on Colab). `model_loader.py` resolves the model in this order:
+| Dataset | Language | Articles used | Licence | Source |
+|---|---|---|---|---|
+| WELFake (Verma et al., 2021) | English | 61,924 (after cleaning) | CC BY 4.0 | https://doi.org/10.5281/zenodo.4561253 |
+| Bend the Truth (Amjad et al., 2020) | Urdu | 894 | No formal licence; authors allow free use with citation. Ask the authors before any commercial use. | https://huggingface.co/datasets/community-datasets/urdu_fake_news |
+| Spanish Fake News Corpus / FakeDeS (Posadas-Durán et al., 2019; Gómez-Adorno et al., 2021) | Spanish | 572 | CC BY 4.0 | https://huggingface.co/datasets/mariagrandury/fake_news_corpus_spanish |
 
-1. **Local** — if `./saved_model/` contains a `saved_model.pb`, it's loaded directly (the normal path after training).
-2. **HuggingFace Hub fallback** — only if the folder is empty *and* `HF_MODEL_REPO_ID` is set, `huggingface_hub.snapshot_download()` pulls that repo into `./saved_model/` (add `HF_TOKEN` if it's private).
-3. Otherwise startup raises `RuntimeError` with instructions.
+Pre-trained models: bert-base-uncased and bert-base-multilingual-cased (Apache-2.0),
+BETO dccuchile/bert-base-spanish-wwm-cased (CC BY 4.0 per its authors; optional, not run for the reports), intfloat/multilingual-e5-base (MIT).
+The data are not stored in this repository; `scripts/download_data.py` fetches them.
 
-For the standard workflow you don't need any environment variables — just train the model. The optional HF Hub fallback is documented in [`.env.example`](.env.example).
+## How to cite
 
-## Training
+If you use this code, cite the datasets above and this repository:
 
-The model is trained from public datasets plus bundled seed data. **Python 3.11 is required** (TensorFlow has no wheels for 3.14). Set up a virtual environment first:
-
-```powershell
-# Windows PowerShell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+```
+Muhammad Ammar Ali (2026). Multilingual Fake News Detection in English, Urdu and Spanish.
+Portfolio research project (AI-assisted). Code repository: link to be added on publication.
 ```
 
-### 1. Build the corpus
+Dataset references:
 
-`data_prep.py` downloads and normalizes the per-language datasets into `data/train.csv` and `data/test.csv` (schema `text, language, label`, where `0 = Real, 1 = Fake`):
+- P. K. Verma, P. Agrawal, I. Amorim, R. Prodan, "WELFake: Word embedding over linguistic features for fake news detection," IEEE TCSS 8(4):881-893, 2021. doi:10.1109/TCSS.2021.3068519
+- M. Amjad et al., "'Bend the truth': Benchmark dataset for fake news detection in Urdu language and its evaluation," J. Intelligent & Fuzzy Systems 39(2):2457-2469, 2020. doi:10.3233/JIFS-179905
+- J.-P. Posadas-Durán et al., "Detection of fake news in a new corpus for the Spanish language," J. Intelligent & Fuzzy Systems 36(5):4869-4876, 2019. doi:10.3233/JIFS-179034
 
-| Language | Source |
-|---|---|
-| English | HF `ErfanMoosaviMonazzah/fake-news-detection-dataset-English` |
-| Urdu | HF `community-datasets/urdu_fake_news` |
-| Spanish | HF `mariagrandury/fake_news_corpus_spanish` |
-| German / Chinese / Korean | bundled seed sets in `data/seed/{de,zh,ko}_seed.csv` |
+## Limitations
 
-```bash
-python data_prep.py                 # full corpus
-python data_prep.py --subset 200    # cap each language to 200 rows (fast smoke test)
-```
+Style-based detection only (no fact checking); English results reflect WELFake's sources; the Urdu
+and Spanish datasets are small; BERT was trained on a CPU with reduced settings and one seed. See the
+project report in `docs/` for details.
 
-> German/Chinese/Korean ship as small hand-authored **seed** sets because the large research corpora (FANG-COVID, CHECKED, AI-Hub) are distributed as thousands of per-article files rather than clean single-file downloads. To scale a language up, drop extra CSVs with `text,label` columns into `data/raw/<code>/` (e.g. `data/raw/de/`) and they are merged in automatically.
+## Use of AI tools
 
-### 2. Fine-tune + export
+This project was carried out with substantial assistance from an AI system, Claude (Anthropic), in December 2026, working as an AI assistant inside the author's own AI-run company workspace.
 
-`train.py` fine-tunes a multilingual transformer and writes `./saved_model/` with a serving signature that `model_loader.py` consumes directly.
+**What the AI did:** it searched for the datasets and checked their licences; found and verified the WELFake label inversion; wrote all the code (data loading, cleaning, experiments, demo, tests and scripts); ran every experiment on a cloud computer; produced the figures and tables from the saved results files; searched for and verified the references against Crossref, arXiv and publisher pages; and drafted this document.
 
-```bash
-# Full quality (needs a GPU or lots of RAM) — the default model is bert-base-multilingual-cased
-python train.py --csv data/train.csv --epochs 3 --batch-size 16
-```
+**What the author did:** the author set the goal and scope (three languages, SVM and BERT, matching earlier work), required honest reporting and free tools only, approved network access for downloading the data, and directed the project.
 
-**Training mBERT in TensorFlow needs several GB of free RAM** (the PyTorch→TF weight conversion peaks high). On a low-RAM / no-GPU laptop, either train on Colab (below) or use the smaller distilled model and a subset:
+**What has not yet been done:** at the time of writing, the author has not yet personally re-run the code or reviewed every section. Before this document is used for any application, the author must read it in full, run the code (run_all.bat) and confirm that the results match. Until then the document should be treated as AI-generated work directed by the author.
 
-```bash
-python train.py --csv data/train.csv --model distilbert-base-multilingual-cased \
-  --subset 400 --batch-size 8 --epochs 1
-```
+**Integrity:** all reported numbers come from running the accompanying code; none was typed by hand or edited after the test data was seen. For Urdu, the validation protocol (grouped cross-validation) was introduced after a first test score had been seen; this is stated where the Urdu results are reported. This document is portfolio and research-preparation work. It must not be submitted to a university, journal or examiner as the author's own unaided work; any such use must follow the institution's policy on AI tools and include this statement.
 
-`--model` accepts any HF sequence-classification model whose tokenizer matches `model_loader.TOKENIZER_NAME`; the export signature is model-agnostic, so `model_loader.py` needs no changes.
+## Documents and earlier version
 
-### Train on Colab (free GPU) — recommended for quality
+The full project report is in [`docs/Fake_News_Detection_Project_Report.pdf`](docs/Fake_News_Detection_Project_Report.pdf). The repository's first version (a 2026 multilingual BERT demo) is kept unchanged at the git tag [`v1-original`](../../tree/v1-original).
 
-Open [`notebooks/train_colab.ipynb`](notebooks/train_colab.ipynb) in Google Colab, set the runtime to **GPU**, run all cells, and download the resulting `saved_model.zip`. Unzip it into the repo root so `./saved_model/saved_model.pb` exists, then run the app/API below.
+## Licence
 
-## Run locally
-
-> Requires a trained `./saved_model/` (see [Training](#training)).
-
-### Gradio app
-
-```bash
-pip install -r requirements.txt
-python app.py
-# open http://localhost:7860
-```
-
-### FastAPI service
-
-```bash
-pip install -r requirements.txt
-uvicorn api:app --host 0.0.0.0 --port 8000 --reload
-# open http://localhost:8000/docs
-```
-
-## Run with Docker
-
-### Single container (Gradio by default)
-
-```bash
-docker build -t fake-news-detector .
-docker run -p 7860:7860 fake-news-detector
-
-# To run the FastAPI service instead:
-docker run -p 8000:8000 fake-news-detector \
-  python -m uvicorn api:app --host 0.0.0.0 --port 8000
-```
-
-### Both services with docker-compose
-
-```bash
-docker-compose up --build
-# Gradio:  http://localhost:7860
-# FastAPI: http://localhost:8000
-```
-
-## Run evaluation
-
-The evaluation script takes a CSV with columns `text`, `language`, `label` (0 = Real, 1 = Fake). A 6-row demo dataset ships at [`data/sample_test.csv`](data/sample_test.csv):
-
-```bash
-python evaluate.py --csv data/sample_test.csv
-```
-
-It prints overall metrics (accuracy, precision, recall, F1), a per-language breakdown, and a confusion matrix, and writes `evaluation_results.json`.
-
-## Run tests
-
-```bash
-pip install pytest
-pytest -q tests/
-```
-
-Tests use `pytest.importorskip` to skip gracefully if the heavy ML stack isn't installed locally, so the suite is safe to run on any contributor machine. CI runs the same `pytest -q tests/` invocation on every push.
-
-## API documentation
-
-Base URL: `http://localhost:8000`
-
-### `GET /`
-
-Health check.
-
-```json
-{
-  "status": "ok",
-  "model": "multilingual-fake-news-detector",
-  "languages": ["English", "Urdu", "Spanish", "German", "Chinese", "Korean"]
-}
-```
-
-### `POST /predict`
-
-**Request**
-```json
-{
-  "text": "Scientists confirm the moon is made of cheese.",
-  "language": "English"
-}
-```
-
-**Response**
-```json
-{
-  "prediction": "Fake",
-  "confidence": 0.95,
-  "scores": {"Real": 0.05, "Fake": 0.95},
-  "language": "English"
-}
-```
-
-### `POST /predict/batch`
-
-**Request**
-```json
-{
-  "texts": [
-    "Scientists confirm the moon is made of cheese.",
-    "El gobierno anuncia un nuevo plan económico."
-  ],
-  "language": "English"
-}
-```
-
-**Response**
-```json
-{
-  "language": "English",
-  "predictions": [
-    {
-      "text": "Scientists confirm the moon is made of cheese.",
-      "prediction": "Fake",
-      "confidence": 0.95,
-      "scores": {"Real": 0.05, "Fake": 0.95},
-      "language": "English"
-    }
-  ]
-}
-```
-
-Validation errors return HTTP `422`; inference errors return HTTP `500` with a descriptive message.
-
-## Deploy to HuggingFace Spaces
-
-1. Create a new Space at <https://huggingface.co/new-space> with SDK = Gradio.
-2. `pip install huggingface_hub && huggingface-cli login`.
-3. Run the deploy script for your platform — it wires up the `hf` git remote and pushes the current branch to the Space's `main`:
-
-```powershell
-# Windows
-.\deploy.ps1 -SpaceOwner <your-hf-username>
-# Optional: -SpaceName custom-name, -Force for first push to a non-empty Space
-```
-
-```bash
-# Linux / macOS
-chmod +x deploy.sh
-./deploy.sh <your-hf-username>
-# Optional: ./deploy.sh <owner> <space-name> --force
-```
-
-The script prints the live Space URL on success.
-
-## Documentation
-
-Deep-dive docs live in [`docs/`](docs/):
-
-| Doc | What it covers |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | System diagram, components, request flow, design decisions |
-| [Model card](docs/MODEL_CARD.md) | Base model, training data, metrics, limitations, ethics |
-| [Requirements](docs/REQUIREMENTS.md) | Functional + non-functional requirements |
-| [API reference](docs/API.md) | Full endpoint catalog with examples in curl / Python / JS |
-| [Deployment](docs/DEPLOYMENT.md) | HF Spaces, Docker, cloud deployment paths |
-| [Development](docs/DEVELOPMENT.md) | Local setup, running tests, code style |
-| [Skills](docs/SKILLS.md) | Technical skills demonstrated in this project |
-| [Contributing](CONTRIBUTING.md) | How to file issues and open PRs |
-| [Changelog](CHANGELOG.md) | Release history |
-
-## License
-
-Released under the [MIT License](LICENSE). Free for commercial and personal use; please retain the copyright notice.
-
-## Tech stack
-
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15-FF6F00?logo=tensorflow&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-Transformers%204.35-FFD21E?logo=huggingface&logoColor=black)
-![Gradio](https://img.shields.io/badge/Gradio-4.7.1-F97316?logo=gradio&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.104-009688?logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+Code: MIT (see `LICENSE`). Datasets and pre-trained models keep their own licences (above).

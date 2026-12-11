@@ -1,0 +1,80 @@
+{
+  "examples": [
+    {
+      "language": "en",
+      "p_fake": 0.999,
+      "verdict": "Likely FAKE",
+      "fake_words": "shocking, you, share, this, hiding, mainstream media, it, the truth",
+      "real_words": "don want, want, trick, don, from, delete, diabetes, from you",
+      "start": "SHOCKING!!! Doctors don't want you to know this one simple trick that ..."
+    },
+    {
+      "language": "en",
+      "p_fake": 0.03,
+      "verdict": "Likely REAL",
+      "fake_words": "inflation, according to, according, monetary, rate, released, inflation and, the monetary",
+      "real_words": "on tuesday, tuesday, its, citing, the central, central, statement, tuesday citing",
+      "start": "The central bank kept its benchmark interest rate unchanged on Tuesday, citing ..."
+    },
+    {
+      "language": "ur",
+      "p_fake": 0.142,
+      "verdict": "Likely REAL",
+      "fake_words": "اعلان کیا, کر, کیا ہے, گئی, کہ, حکومت, اعلان, اس",
+      "real_words": "کیا جائے, اضافہ کیا, آئندہ, کے شعبے, نے اعلان, سلسلے, سلسلے میں, رقم",
+      "start": "حکومت نے اعلان کیا ہے کہ آئندہ مالی سال کے بجٹ میں ..."
+    },
+    {
+      "language": "es",
+      "p_fake": 0.939,
+      "verdict": "Likely FAKE",
+      "fake_words": "que lo, quieren, secreto, el cáncer, beber, limón, agua, demuestra",
+      "real_words": "estudio, pero, un estudio, de que, tres, farmacéuticas, pero las, en solo",
+      "start": "Un estudio secreto demuestra que beber agua con limón cura el cáncer ..."
+    }
+  ],
+  "es_top_fake": [
+    "españa",
+    "en españa",
+    "españoles",
+    "humanos",
+    "luego",
+    "euros",
+    "todos",
+    "es",
+    "tu",
+    "cosa",
+    "toda",
+    "dinero",
+    "virus",
+    "nuestros",
+    "estas",
+    "que le",
+    "cabeza",
+    "visto",
+    "la vida",
+    "mundial"
+  ],
+  "es_top_real": [
+    "dos",
+    "pero",
+    "contra",
+    "durante",
+    "dosis",
+    "mientras",
+    "sin embargo",
+    "embargo",
+    "hasta",
+    "unidos",
+    "estados unidos",
+    "de estados",
+    "la pandemia",
+    "ese",
+    "febrero",
+    "entre",
+    "este",
+    "proceso",
+    "estados",
+    "señaló"
+  ]
+}

@@ -1,0 +1,6 @@
+# Extra packages for E5 embeddings and the BERT experiments (large download; a GPU or Google Colab is recommended)
+-r requirements.txt
+torch==2.15.0
+transformers==5.27.0
+tokenizers==0.23.3
+safetensors==0.8.0

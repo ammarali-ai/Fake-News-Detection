@@ -1,0 +1,65 @@
+{
+ "en_svm_clean": {
+  "correct": 5976,
+  "n": 6193,
+  "accuracy": 0.965,
+  "ci95_low": 0.9601,
+  "ci95_high": 0.9693
+ },
+ "en_svm_raw": {
+  "correct": 6014,
+  "n": 6193,
+  "accuracy": 0.9711,
+  "ci95_low": 0.9666,
+  "ci95_high": 0.975
+ },
+ "en_svm_12k": {
+  "correct": 5860,
+  "n": 6193,
+  "accuracy": 0.9462,
+  "ci95_low": 0.9403,
+  "ci95_high": 0.9516
+ },
+ "ur_svm": {
+  "correct": 216,
+  "n": 260,
+  "accuracy": 0.8308,
+  "ci95_low": 0.7805,
+  "ci95_high": 0.8715
+ },
+ "ur_improve ('e5', 10.0)": {
+  "correct": 171,
+  "n": 260,
+  "accuracy": 0.6577,
+  "ci95_low": 0.5981,
+  "ci95_high": 0.7127
+ },
+ "ur_improve ('ens', 1.0, 10.0, 0.75)": {
+  "correct": 217,
+  "n": 260,
+  "accuracy": 0.8346,
+  "ci95_low": 0.7846,
+  "ci95_high": 0.8748
+ },
+ "ur_improve ('svm', 1.0)": {
+  "correct": 214,
+  "n": 260,
+  "accuracy": 0.8231,
+  "ci95_low": 0.7721,
+  "ci95_high": 0.8647
+ },
+ "ur_bert": {
+  "correct": 210,
+  "n": 260,
+  "accuracy": 0.8077,
+  "ci95_low": 0.7554,
+  "ci95_high": 0.851
+ },
+ "en_bert": {
+  "correct": 6070,
+  "n": 6193,
+  "accuracy": 0.9801,
+  "ci95_low": 0.9764,
+  "ci95_high": 0.9833
+ }
+}

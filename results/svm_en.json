@@ -1,0 +1,115 @@
+{
+  "text_raw": {
+    "chosen_C": 0.3,
+    "val_macro_f1": 0.9732,
+    "n_train": 49539,
+    "test": {
+      "n": 6193,
+      "accuracy": 0.9711,
+      "precision_fake": 0.9674,
+      "recall_fake": 0.9677,
+      "f1_fake": 0.9675,
+      "macro_f1": 0.9707,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          3347,
+          90
+        ],
+        [
+          89,
+          2667
+        ]
+      ],
+      "roc_auc": 0.9964
+    }
+  },
+  "text_clean": {
+    "chosen_C": 1.0,
+    "val_macro_f1": 0.9656,
+    "n_train": 49539,
+    "test": {
+      "n": 6193,
+      "accuracy": 0.965,
+      "precision_fake": 0.9575,
+      "recall_fake": 0.9641,
+      "f1_fake": 0.9608,
+      "macro_f1": 0.9646,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          3319,
+          118
+        ],
+        [
+          99,
+          2657
+        ]
+      ],
+      "roc_auc": 0.9943
+    },
+    "top_terms": {
+      "fake": [
+        "via",
+        "read more",
+        "video",
+        "2016",
+        "october",
+        "the us",
+        "breaking",
+        "watch",
+        "just",
+        "november",
+        "hillary",
+        "this",
+        "read",
+        "for entire",
+        "via breitbart",
+        "november 2016",
+        "photo",
+        "us",
+        "source",
+        "entire story"
+      ],
+      "real": [
+        "said",
+        "president donald",
+        "follow",
+        "said on",
+        "on twitter",
+        "twitter",
+        "pic twitter",
+        "on thursday",
+        "https",
+        "on monday",
+        "on tuesday",
+        "on friday",
+        "on wednesday",
+        "thursday",
+        "pic",
+        "milo",
+        "its",
+        "said in",
+        "follow him",
+        "tuesday"
+      ]
+    },
+    "test_trained_on_12k_subset": {
+      "n": 6193,
+      "accuracy": 0.9462,
+      "precision_fake": 0.9363,
+      "recall_fake": 0.9434,
+      "f1_fake": 0.9398,
+      "macro_f1": 0.9456,
+      "confusion_matrix[[TN,FP],[FN,TP]]": [
+        [
+          3260,
+          177
+        ],
+        [
+          156,
+          2600
+        ]
+      ],
+      "roc_auc": 0.9882
+    }
+  }
+}

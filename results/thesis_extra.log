@@ -1,0 +1,188 @@
+{
+ "length_words": {
+  "en": {
+   "fake": {
+    "q1": 268.0,
+    "median": 396.0,
+    "q3": 583.0,
+    "mean": 533.6
+   },
+   "real": {
+    "q1": 254.0,
+    "median": 438.0,
+    "q3": 797.0,
+    "mean": 590.5
+   }
+  },
+  "ur": {
+   "fake": {
+    "q1": 188.5,
+    "median": 244.0,
+    "q3": 343.0,
+    "mean": 296.5
+   },
+   "real": {
+    "q1": 196.0,
+    "median": 262.0,
+    "q3": 431.5,
+    "mean": 359.6
+   }
+  },
+  "es": {
+   "fake": {
+    "q1": 210.0,
+    "median": 311.0,
+    "q3": 492.75,
+    "mean": 418.6
+   },
+   "real": {
+    "q1": 351.0,
+    "median": 557.5,
+    "q3": 830.0,
+    "mean": 646.6
+   }
+  }
+ },
+ "en_threshold": [
+  {
+   "threshold": 0.3,
+   "val_precision_fake": 0.9257,
+   "val_recall_fake": 0.9855,
+   "val_macro_f1": 0.9581,
+   "test_accuracy": 0.957,
+   "test_precision_fake": 0.9296,
+   "test_recall_fake": 0.9775,
+   "test_macro_f1": 0.9567
+  },
+  {
+   "threshold": 0.4,
+   "val_precision_fake": 0.9413,
+   "val_recall_fake": 0.9779,
+   "val_macro_f1": 0.9627,
+   "test_accuracy": 0.9604,
+   "test_precision_fake": 0.9429,
+   "test_recall_fake": 0.9699,
+   "test_macro_f1": 0.9601
+  },
+  {
+   "threshold": 0.5,
+   "val_precision_fake": 0.951,
+   "val_recall_fake": 0.971,
+   "val_macro_f1": 0.9644,
+   "test_accuracy": 0.9616,
+   "test_precision_fake": 0.9545,
+   "test_recall_fake": 0.9594,
+   "test_macro_f1": 0.9611
+  },
+  {
+   "threshold": 0.6,
+   "val_precision_fake": 0.96,
+   "val_recall_fake": 0.9579,
+   "val_macro_f1": 0.963,
+   "test_accuracy": 0.9609,
+   "test_precision_fake": 0.9649,
+   "test_recall_fake": 0.9467,
+   "test_macro_f1": 0.9604
+  },
+  {
+   "threshold": 0.7,
+   "val_precision_fake": 0.9666,
+   "val_recall_fake": 0.9347,
+   "val_macro_f1": 0.9559,
+   "test_accuracy": 0.9549,
+   "test_precision_fake": 0.9711,
+   "test_recall_fake": 0.9263,
+   "test_macro_f1": 0.9542
+  },
+  {
+   "threshold": 0.8,
+   "val_precision_fake": 0.9754,
+   "val_recall_fake": 0.906,
+   "val_macro_f1": 0.9469,
+   "test_accuracy": 0.9493,
+   "test_precision_fake": 0.9834,
+   "test_recall_fake": 0.9013,
+   "test_macro_f1": 0.9482
+  },
+  {
+   "threshold": 0.9,
+   "val_precision_fake": 0.9848,
+   "val_recall_fake": 0.8469,
+   "val_macro_f1": 0.9238,
+   "test_accuracy": 0.9296,
+   "test_precision_fake": 0.9919,
+   "test_recall_fake": 0.8487,
+   "test_macro_f1": 0.9274
+  }
+ ],
+ "en_calibration": [
+  {
+   "bin": "0.0-0.2",
+   "n": 3208,
+   "mean_prob": 0.016,
+   "fake_share": 0.012
+  },
+  {
+   "bin": "0.2-0.4",
+   "n": 150,
+   "mean_prob": 0.29,
+   "fake_share": 0.293
+  },
+  {
+   "bin": "0.4-0.6",
+   "n": 131,
+   "mean_prob": 0.5,
+   "fake_share": 0.489
+  },
+  {
+   "bin": "0.6-0.8",
+   "n": 178,
+   "mean_prob": 0.711,
+   "fake_share": 0.702
+  },
+  {
+   "bin": "0.8-1.0",
+   "n": 2526,
+   "mean_prob": 0.978,
+   "fake_share": 0.983
+  }
+ ],
+ "en_errors": {
+  "fake_called_real": [
+   {
+    "p_fake": 0.002,
+    "start": "FOLLOW THE MONEY: MEXICAN GIVEAWAY OF MILLIONS OF FLAT SCREEN TV’S TO THE POOR ..."
+   },
+   {
+    "p_fake": 0.002,
+    "start": "Donald Trump kicks off final campaign day with Fla. rally. Donald Trump kicks off ..."
+   },
+   {
+    "p_fake": 0.004,
+    "start": "Comment on A Colorado Ballot Measure Could Make it Nearly Impossible to Ban Fracking ..."
+   },
+   {
+    "p_fake": 0.006,
+    "start": "Pentagon halts effort to recover Guard enlistment bonuses. Reuters U.S. Defense Secretary Ash Carter ..."
+   },
+   {
+    "p_fake": 0.02,
+    "start": "US, Japan, South Korea agree to put more pressure on North Korea. US, Japan, ..."
+   }
+  ],
+  "real_called_fake": [
+   {
+    "p_fake": 0.998,
+    "start": "Donald and Billy on the Bus. Its Billy Bushs snickering that really gets to ..."
+   },
+   {
+    "p_fake": 0.995,
+    "start": "The Oregon militia standoff, explained. A militia protesting the \"tyranny\" of the federal government ..."
+   },
+   {
+    "p_fake": 0.993,
+    "start": "Why Do We Hear More About Hillary's Emails Than Donald Trump's Rape Allegations. I ..."
+   },
+   {
+    "p_fake": 0.991,
+    "start": "Max Lucado My pre

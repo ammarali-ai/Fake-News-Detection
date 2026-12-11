@@ -1,0 +1,33 @@
+{
+  "config": {
+    "model": "bert-base-uncased",
+    "epochs": 1,
+    "lr": 2e-05,
+    "max_len": 256,
+    "bs": 8,
+    "accum": 2,
+    "train_subset": 12000
+  },
+  "device": "cpu",
+  "n_train": 12000,
+  "train_minutes": 89.4,
+  "test": {
+    "n": 6193,
+    "accuracy": 0.9801,
+    "precision_fake": 0.9734,
+    "recall_fake": 0.9822,
+    "f1_fake": 0.9778,
+    "macro_f1": 0.9799,
+    "confusion_matrix[[TN,FP],[FN,TP]]": [
+      [
+        3363,
+        74
+      ],
+      [
+        49,
+        2707
+      ]
+    ],
+    "roc_auc": 0.9973
+  }
+}

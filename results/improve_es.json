@@ -1,0 +1,214 @@
+{
+  "selected_per_fold": [
+    "('ens', 0.1, 10.0, 0.25)",
+    "('ens', 0.3, 10.0, 0.25)",
+    "('ens', 3.0, 1.0, 0.25)",
+    "('ens', 1.0, 10.0, 0.5)",
+    "('ens', 0.1, 10.0, 0.25)"
+  ],
+  "selected": {
+    "folds": [
+      {
+        "n": 115,
+        "accuracy": 0.7565,
+        "precision_fake": 0.7736,
+        "recall_fake": 0.7193,
+        "f1_fake": 0.7455,
+        "macro_f1": 0.7561,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            46,
+            12
+          ],
+          [
+            16,
+            41
+          ]
+        ],
+        "roc_auc": 0.8185
+      },
+      {
+        "n": 115,
+        "accuracy": 0.7739,
+        "precision_fake": 0.8077,
+        "recall_fake": 0.7241,
+        "f1_fake": 0.7636,
+        "macro_f1": 0.7735,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            47,
+            10
+          ],
+          [
+            16,
+            42
+          ]
+        ],
+        "roc_auc": 0.8373
+      },
+      {
+        "n": 114,
+        "accuracy": 0.7018,
+        "precision_fake": 0.6949,
+        "recall_fake": 0.7193,
+        "f1_fake": 0.7069,
+        "macro_f1": 0.7017,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            39,
+            18
+          ],
+          [
+            16,
+            41
+          ]
+        ],
+        "roc_auc": 0.7947
+      },
+      {
+        "n": 114,
+        "accuracy": 0.7807,
+        "precision_fake": 0.7963,
+        "recall_fake": 0.7544,
+        "f1_fake": 0.7748,
+        "macro_f1": 0.7805,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            46,
+            11
+          ],
+          [
+            14,
+            43
+          ]
+        ],
+        "roc_auc": 0.855
+      },
+      {
+        "n": 114,
+        "accuracy": 0.8509,
+        "precision_fake": 0.8846,
+        "recall_fake": 0.807,
+        "f1_fake": 0.844,
+        "macro_f1": 0.8506,
+        "confusion_matrix[[TN,FP],[FN,TP]]": [
+          [
+            51,
+            6
+          ],
+          [
+            11,
+            46
+          ]
+        ],
+        "roc_auc": 0.8914
+      }
+    ],
+    "cv_summary": {
+      "accuracy": {
+        "mean": 0.7728,
+        "std": 0.0479
+      },
+      "precision_fake": {
+        "mean": 0.7914,
+        "std": 0.061
+      },
+      "recall_fake": {
+        "mean": 0.7448,
+        "std": 0.0337
+      },
+      "f1_fake": {
+        "mean": 0.767,
+        "std": 0.0449
+      },
+      "macro_f1": {
+        "mean": 0.7725,
+        "std": 0.0478
+      },
+      "roc_auc": {
+        "mean": 0.8394,
+        "std": 0.0328
+      }
+    }
+  },
+  "by_family": {
+    "svm": {
+      "accuracy": {
+        "mean": 0.7605,
+        "std": 0.0351
+      },
+      "precision_fake": {
+        "mean": 0.7604,
+        "std": 0.0483
+      },
+      "recall_fake": {
+        "mean": 0.7658,
+        "std": 0.0228
+      },
+      "f1_fake": {
+        "mean": 0.7624,
+        "std": 0.0297
+      },
+      "macro_f1": {
+        "mean": 0.7602,
+        "std": 0.0354
+      },
+      "roc_auc": {
+        "mean": 0.817,
+        "std": 0.0438
+      }
+    },
+    "e5": {
+      "accuracy": {
+        "mean": 0.7343,
+        "std": 0.0222
+      },
+      "precision_fake": {
+        "mean": 0.7379,
+        "std": 0.0237
+      },
+      "recall_fake": {
+        "mean": 0.7273,
+        "std": 0.0355
+      },
+      "f1_fake": {
+        "mean": 0.7321,
+        "std": 0.0244
+      },
+      "macro_f1": {
+        "mean": 0.7341,
+        "std": 0.0223
+      },
+      "roc_auc": {
+        "mean": 0.8145,
+        "std": 0.0286
+      }
+    },
+    "ens": {
+      "accuracy": {
+        "mean": 0.7728,
+        "std": 0.0479
+      },
+      "precision_fake": {
+        "mean": 0.7914,
+        "std": 0.061
+      },
+      "recall_fake": {
+        "mean": 0.7448,
+        "std": 0.0337
+      },
+      "f1_fake": {
+        "mean": 0.767,
+        "std": 0.0449
+      },
+      "macro_f1": {
+        "mean": 0.7725,
+        "std": 0.0478
+      },
+      "roc_auc": {
+        "mean": 0.8394,
+        "std": 0.0328
+      }
+    }
+  }
+}

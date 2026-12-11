@@ -1,0 +1,58 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   3%|▎         | 5/199 [00:00<00:04, 44.34it/s]Loading weights:   5%|▌         | 10/199 [00:00<00:07, 26.55it/s]Loading weights:   7%|▋         | 14/199 [00:00<00:11, 15.97it/s]Loading weights:   9%|▊         | 17/199 [00:01<00:15, 11.41it/s]Loading weights:  11%|█         | 21/199 [00:01<00:15, 11.81it/s]Loading weights:  12%|█▏        | 23/199 [00:01<00:15, 11.23it/s]Loading weights:  15%|█▌        | 30/199 [00:02<00:11, 15.12it/s]Loading weights:  19%|█▊        | 37/199 [00:02<00:08, 18.88it/s]Loading weights:  20%|██        | 40/199 [00:02<00:08, 17.81it/s]Loading weights:  23%|██▎       | 46/199 [00:02<00:09, 15.40it/s]Loading weights:  26%|██▌       | 51/199 [00:03<00:07, 19.18it/s]Loading weights:  27%|██▋       | 54/199 [00:03<00:08, 16.33it/s]Loading weights:  30%|██▉       | 59/199 [00:03<00:07, 19.67it/s]Loading weights:  31%|███       | 62/199 [00:03<00:09, 14.80it/s]Loading weights:  33%|███▎      | 65/199 [00:04<00:08, 14.91it/s]Loading weights:  37%|███▋      | 73/199 [00:04<00:06, 18.72it/s]Loading weights:  39%|███▊      | 77/199 [00:04<00:06, 19.14it/s]Loading weights:  40%|████      | 80/199 [00:04<00:07, 16.62it/s]Loading weights:  42%|████▏     | 84/199 [00:05<00:06, 16.44it/s]Loading weights:  46%|████▌     | 91/199 [00:05<00:04, 22.26it/s]Loading weights:  47%|████▋     | 94/199 [00:05<00:04, 22.71it/s]Loading weights:  49%|████▉     | 98/199 [00:05<00:04, 20.98it/s]Loading weights:  51%|█████     | 101/199 [00:05<00:04, 19.95it/s]Loading weights:  54%|█████▍    | 107/199 [00:05<00:04, 22.72it/s]Loading weights:  56%|█████▌    | 111/199 [00:06<00:04, 18.36it/s]Loading weights:  59%|█████▉    | 117/199 [00:06<00:04, 20.00it/s]Loading weights:  60%|██████    | 120/199 [00:06<00:03, 20.88it/s]Loading weights:  62%|██████▏   | 124/199 [00:07<00:04, 16.23it/s]Loading weights:  67%|██████▋   | 133/199 [00:07<00:02, 22.35it/s]Loading weights:  69%|██████▉   | 137/199 [00:07<00:02, 22.65it/s]Loading weights:  71%|███████   | 141/199 [00:07<00:02, 22.87it/s]Loading weights:  72%|███████▏  | 144/199 [00:07<00:02, 19.93it/s]Loading weights:  74%|███████▍  | 147/199 [00:08<00:03, 16.89it/s]Loading weights:  75%|███████▍  | 149/199 [00:08<00:03, 14.64it/s]Loading weights:  76%|███████▌  | 151/199 [00:08<00:04, 10.37it/s]Loading weights:  78%|███████▊  | 155/199 [00:09<00:03, 12.25it/s]Loading weights:  79%|███████▉  | 158/199 [00:09<00:02, 14.05it/s]Loading weights: 100%|██████████| 199/199 [00:09<00:00, 21.76it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[en] epoch 1 step 25/750 loss 0.6068 elapsed 3.4 min
+[en] epoch 1 step 50/750 loss 0.3915 elapsed 6.3 min
+[en] epoch 1 step 75/750 loss 0.4861 elapsed 9.3 min
+[en] epoch 1 step 100/750 loss 0.1093 elapsed 12.2 min
+[en] epoch 1 step 125/750 loss 0.3800 elapsed 15.2 min
+[en] epoch 1 step 150/750 loss 0.1230 elapsed 18.1 min
+[en] epoch 1 step 175/750 loss 0.0966 elapsed 21.0 min
+[en] epoch 1 step 200/750 loss 0.1091 elapsed 23.8 min
+[en] epoch 1 step 225/750 loss 0.0093 elapsed 26.8 min
+[en] epoch 1 step 250/750 loss 0.0128 elapsed 29.8 min
+[en] epoch 1 step 275/750 loss 0.0120 elapsed 32.7 min
+[en] epoch 1 step 300/750 loss 0.4473 elapsed 35.7 min
+[en] epoch 1 step 325/750 loss 0.0049 elapsed 38.7 min
+[en] epoch 1 step 350/750 loss 0.0033 elapsed 41.6 min
+[en] epoch 1 step 375/750 loss 0.0023 elapsed 44.6 min
+[en] epoch 1 step 400/750 loss 0.0024 elapsed 47.6 min
+[en] epoch 1 step 425/750 loss 0.0019 elapsed 50.6 min
+[en] epoch 1 step 450/750 loss 0.0178 elapsed 53.7 min
+[en] epoch 1 step 475/750 loss 0.0025 elapsed 56.8 min
+[en] epoch 1 step 500/750 loss 0.0019 elapsed 59.8 min
+[en] epoch 1 step 525/750 loss 0.1140 elapsed 62.9 min
+[en] epoch 1 step 550/750 loss 0.0025 elapsed 65.9 min
+[en] epoch 1 step 575/750 loss 1.6435 elapsed 68.9 min
+[en] epoch 1 step 600/750 loss 0.3802 elapsed 71.9 min
+[en] epoch 1 step 625/750 loss 0.0010 elapsed 74.8 min
+[en] epoch 1 step 650/750 loss 0.0013 elapsed 77.7 min
+[en] epoch 1 step 675/750 loss 0.0021 elapsed 80.6 min
+[en] epoch 1 step 700/750 loss 0.0013 elapsed 83.5 min
+[en] epoch 1 step 725/750 loss 0.0017 elapsed 86.5 min
+[en] epoch 1 step 750/750 loss 0.0019 elapsed 89.3 min
+[en] predicted 640/6193 test articles
+[en] predicted 1280/6193 test articles
+[en] predicted 1920/6193 test articles
+[en] predicted 2560/6193 test articles
+[en] predicted 3200/6193 test articles
+[en] predicted 3840/6193 test articles
+[en] predicted 4480/6193 test articles
+[en] predicted 5120/6193 test articles
+[en] predicted 5760/6193 test articles
+[en] predicted 6193/6193 test articles
+{'config': {'model': 'bert-base-uncased', 'epochs': 1, 'lr': 2e-05, 'max_len': 256, 'bs': 8, 'accum': 2, 'train_subset': 12000}, 'device': 'cpu', 'n_train': 12000, 'train_minutes': 89.4, 'test': {'n': 6193, 'accuracy': 0.9801, 'precision_fake': 0.9734, 'recall_fake': 0.9822, 'f1_fake': 0.9778, 'macro_f1': 0.9799, 'confusion_matrix[[TN,FP],[FN,TP]]': [[3363, 74], [49, 2707]], 'roc_auc': 0.9973}}

@@ -1,0 +1,17 @@
+ur {'best_params': {'features': 'word+char', 'C': 3.0}, 'inner_cv_macro_f1': np.float64(0.5903), 'n_train': 634, 'test': {'n': 260, 'accuracy': 0.8308, 'precision_fake': 0.8778, 'recall_fake': 0.7054, 'f1_fake': 0.7822, 'macro_f1': 0.8219, 'confusion_matrix[[TN,FP],[FN,TP]]': [[137, 11], [33, 79]], 'roc_auc': 0.8964}}
+es fold 1 {'features': 'word+char', 'C': 0.3} {'n': 115, 'accuracy': 0.7217, 'precision_fake': 0.7358, 'recall_fake': 0.6842, 'f1_fake': 0.7091, 'macro_f1': 0.7212, 'confusion_matrix[[TN,FP],[FN,TP]]': [[44, 14], [18, 39]], 'roc_auc': 0.7689}
+es fold 2 {'features': 'word+char', 'C': 3.0} {'n': 115, 'accuracy': 0.713, 'precision_fake': 0.7551, 'recall_fake': 0.6379, 'f1_fake': 0.6916, 'macro_f1': 0.7116, 'confusion_matrix[[TN,FP],[FN,TP]]': [[45, 12], [21, 37]], 'roc_auc': 0.8025}
+es fold 3 {'features': 'word', 'C': 3.0} {'n': 114, 'accuracy': 0.6491, 'precision_fake': 0.6604, 'recall_fake': 0.614, 'f1_fake': 0.6364, 'macro_f1': 0.6487, 'confusion_matrix[[TN,FP],[FN,TP]]': [[39, 18], [22, 35]], 'roc_auc': 0.7605}
+es fold 4 {'features': 'word+char', 'C': 0.3} {'n': 114, 'accuracy': 0.7281, 'precision_fake': 0.75, 'recall_fake': 0.6842, 'f1_fake': 0.7156, 'macro_f1': 0.7275, 'confusion_matrix[[TN,FP],[FN,TP]]': [[44, 13], [18, 39]], 'roc_auc': 0.8276}
+es fold 5 {'features': 'word+char', 'C': 0.1} {'n': 114, 'accuracy': 0.807, 'precision_fake': 0.8302, 'recall_fake': 0.7719, 'f1_fake': 0.8, 'macro_f1': 0.8068, 'confusion_matrix[[TN,FP],[FN,TP]]': [[48, 9], [13, 44]], 'roc_auc': 0.8966}
+en text_raw C 0.1 val macro-F1 0.9664
+en text_raw C 0.3 val macro-F1 0.9732
+en text_raw C 1.0 val macro-F1 0.9731
+en text_raw C 3.0 val macro-F1 0.9726
+en text_raw {'n': 6193, 'accuracy': 0.9711, 'precision_fake': 0.9674, 'recall_fake': 0.9677, 'f1_fake': 0.9675, 'macro_f1': 0.9707, 'confusion_matrix[[TN,FP],[FN,TP]]': [[3347, 90], [89, 2667]], 'roc_auc': 0.9964}
+en text_clean C 0.1 val macro-F1 0.9545
+en text_clean C 0.3 val macro-F1 0.9631
+en text_clean C 1.0 val macro-F1 0.9656
+en text_clean C 3.0 val macro-F1 0.9648
+en text_clean {'n': 6193, 'accuracy': 0.965, 'precision_fake': 0.9575, 'recall_fake': 0.9641, 'f1_fake': 0.9608, 'macro_f1': 0.9646, 'confusion_matrix[[TN,FP],[FN,TP]]': [[3319, 118], [99, 2657]], 'roc_auc': 0.9943}
+total minutes 14.2

@@ -1,0 +1,31 @@
+{
+  "config": {
+    "model": "bert-base-multilingual-cased",
+    "epochs": 4,
+    "lr": 3e-05,
+    "max_len": 256,
+    "bs": 16
+  },
+  "device": "cpu",
+  "n_train": 634,
+  "train_minutes": 18.6,
+  "test": {
+    "n": 260,
+    "accuracy": 0.8077,
+    "precision_fake": 0.837,
+    "recall_fake": 0.6875,
+    "f1_fake": 0.7549,
+    "macro_f1": 0.7983,
+    "confusion_matrix[[TN,FP],[FN,TP]]": [
+      [
+        133,
+        15
+      ],
+      [
+        35,
+        77
+      ]
+    ],
+    "roc_auc": 0.8918
+  }
+}

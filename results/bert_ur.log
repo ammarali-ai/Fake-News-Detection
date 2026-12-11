@@ -1,0 +1,25 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3319.52it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[ur] epoch 1 step 25/160 loss 0.6787 elapsed 3.2 min
+[ur] epoch 2 step 50/160 loss 0.6746 elapsed 6.1 min
+[ur] epoch 2 step 75/160 loss 0.6546 elapsed 9.4 min
+[ur] epoch 3 step 100/160 loss 0.6010 elapsed 12.1 min
+[ur] epoch 4 step 125/160 loss 0.3865 elapsed 14.8 min
+[ur] epoch 4 step 150/160 loss 0.1753 elapsed 17.5 min
+[ur] epoch 4 step 160/160 loss 0.5960 elapsed 18.6 min
+{'config': {'model': 'bert-base-multilingual-cased', 'epochs': 4, 'lr': 3e-05, 'max_len': 256, 'bs': 16}, 'device': 'cpu', 'n_train': 634, 'train_minutes': 18.6, 'test': {'n': 260, 'accuracy': 0.8077, 'precision_fake': 0.837, 'recall_fake': 0.6875, 'f1_fake': 0.7549, 'macro_f1': 0.7983, 'confusion_matrix[[TN,FP],[FN,TP]]': [[133, 15], [35, 77]], 'roc_auc': 0.8918}}
