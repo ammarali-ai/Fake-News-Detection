@@ -177,7 +177,7 @@ This project was carried out with substantial assistance from an AI system, Clau
 
 ## Documents and earlier version
 
-The full project report is in [`docs/Fake_News_Detection_Project_Report.pdf`](docs/Fake_News_Detection_Project_Report.pdf). The repository's first version (a 2026 multilingual BERT demo) is kept unchanged at the git tag [`v1-original`](../../tree/v1-original).
+The full project report is in [`docs/Fake_News_Detection_Project_Report.pdf`](docs/Fake_News_Detection_Project_Report.pdf). The repository's first version (a 2026 multilingual BERT demo) is kept unchanged on the branch [`v1-original`](../../tree/v1-original).
 
 ## Licence
 
